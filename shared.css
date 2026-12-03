@@ -18,6 +18,14 @@ html {
     text-size-adjust: 100%;
 }
 
+/* No iOS long-press "Save Image" sheet or text selection on artwork; the
+   touch counterpart of app.js's right-click/drag block. */
+img {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
 :root {
     --content-max: 1000px;
     --content-gutter: clamp(2rem, 8vw, 5rem);
@@ -206,8 +214,7 @@ body > .hidden:has(> .header) {
 
 /* Toggled by app.js: slides the bar up out of view after a couple of
    seconds of scrolling down, and back in on any scroll up. It shifts by
-   exactly the bar's height (--nav-shift, set by app.js) so the watermark
-   hanging below it slides up into the bar's place instead of leaving too. */
+   exactly the bar's height (--nav-shift, set by app.js). */
 body > .hidden:has(> .header).nav-hidden {
     transform: translateY(calc(-1 * var(--nav-shift, 100%)));
 }
@@ -248,9 +255,17 @@ body > .hidden:has(> .header).nav-hidden {
     transition: color .2s ease;
 }
 
-.navbar a:hover {
-    color: var(--text-primary);
-    transform: none;
+/* Hover effects only for a real mouse/trackpad: on touch screens iOS
+   treats a tap as a hover that sticks until you tap elsewhere. The same
+   guard wraps every :hover rule on the site. .has-mouse is set on <html>
+   by app.js once a real mouse moves (media queries like (hover: hover)
+   report "no hover" on touchscreen laptops even with a mouse). :where()
+   keeps the guard from adding specificity. */
+:where(.has-mouse) {
+    .navbar a:hover {
+        color: var(--text-primary);
+        transform: none;
+    }
 }
 
 /* Keeps in-page anchor targets from landing underneath the sticky bar. */
@@ -284,10 +299,16 @@ header a.header-social {
     transition: color .25s ease;
 }
 
-header a.header-social:hover,
 header a.header-social:focus-visible {
     color: var(--social-hover-color);
     transform: none;
+}
+
+:where(.has-mouse) {
+    header a.header-social:hover {
+        color: var(--social-hover-color);
+        transform: none;
+    }
 }
 
 .header-actions {
@@ -307,11 +328,13 @@ header a {
     transition: .3s ease all;
 }
 
-header a:hover {
-    color: var(--text-primary);
-    font-family: 'Poppins', sans-serif;
-    transform: translateY(-10%);
-    transition: .1s ease-out;
+:where(.has-mouse) {
+    header a:hover {
+        color: var(--text-primary);
+        font-family: 'Poppins', sans-serif;
+        transform: translateY(-10%);
+        transition: .1s ease-out;
+    }
 }
 
 header a:active {
@@ -319,20 +342,120 @@ header a:active {
     font-family: 'Poppins', sans-serif;
 }
 
-/* Credit line hanging just under the navbar, lined up with the logo. It
-   lives inside .header (positioned out of the flex row), so it sticks and
-   slides with the bar. */
-.watermark {
-    position: absolute;
-    top: 100%;
-    left: var(--header-inset);
-    margin: 0.4rem 0 0;
-    font-size: clamp(0.62rem, 1.1vw, 0.72rem);
+/* ==========================================================================
+   Site footer (every page): status line, contact, then LinkedIn + credit.
+   body is a centred flex column, so margin-top: auto keeps the footer at
+   the bottom of short pages; the padding-top is the minimum gap above it.
+   ========================================================================== */
+
+.site-footer {
+    width: min(calc(100% - 2 * var(--content-gutter)), var(--content-max));
+    margin-top: auto;
+    padding-top: clamp(3rem, 8vw, 5rem);
+    text-align: center;
+}
+
+.site-footer-inner {
+    border-top: 1px solid var(--border-color-soft);
+    padding: clamp(2.25rem, 6vw, 3.5rem) 0 clamp(2rem, 5vw, 3rem);
+    transition: border-color .35s ease;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.footer-status {
     color: var(--text-faint);
-    opacity: 0.6;
-    white-space: nowrap;
-    pointer-events: none;
-    user-select: none;
+    font-size: clamp(0.72rem, 1.4vw, 0.82rem);
+    line-height: 1.5;
+}
+
+.footer-contact {
+    margin-top: clamp(1.75rem, 4.5vw, 2.5rem);
+}
+
+.footer-label {
+    color: var(--text-secondary);
+    font-size: clamp(0.68rem, 1.3vw, 0.75rem);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+/* Padding makes a comfortable tap target without looking any bigger. */
+.footer-email,
+.footer-email:link,
+.footer-email:visited {
+    display: inline-block;
+    margin-top: 0.2rem;
+    padding: 0.45rem 0.3rem;
+    color: var(--text-primary);
+    font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--text-faint);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    overflow-wrap: anywhere;
+    transition: text-decoration-color .2s ease;
+}
+
+.footer-email:focus-visible,
+.footer-social:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem 0.7rem;
+    margin-top: clamp(1.75rem, 4.5vw, 2.5rem);
+    color: var(--text-faint);
+    font-size: clamp(0.68rem, 1.3vw, 0.78rem);
+}
+
+.footer-social {
+    display: inline-flex;
+    padding: 0.35rem;
+    color: var(--social-color);
+    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    line-height: 1;
+    transition: color .25s ease;
+}
+
+:where(.has-mouse) {
+    .footer-email:hover {
+        text-decoration-color: currentColor;
+    }
+
+    .footer-social:hover {
+        color: var(--social-hover-color);
+    }
+}
+
+/* Touch-sized screens: taller tap area on the email (~44px). */
+@media (max-width: 768px) {
+    .footer-email,
+    .footer-email:link,
+    .footer-email:visited {
+        padding: 1.1rem 0.4rem;
+    }
+}
+
+/* Phones: the bottom row stacks, icon above the credit. */
+@media (max-width: 480px) {
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    .footer-sep {
+        display: none;
+    }
 }
 
 /* Light/dark mode toggle — Apple-inspired oval switch */
@@ -434,8 +557,10 @@ header a:active {
     transform: translate(0, -50%);
 }
 
-.theme-toggle:hover .theme-toggle-thumb {
-    filter: brightness(1.08);
+:where(.has-mouse) {
+    .theme-toggle:hover .theme-toggle-thumb {
+        filter: brightness(1.08);
+    }
 }
 
 .theme-toggle:focus-visible .theme-toggle-track {
@@ -554,9 +679,11 @@ header a:active {
     transition: color .2s ease, transform .2s ease;
 }
 
-.remove-item:hover i {
-    color: #ff6961;
-    transform: scale(1.12);
+:where(.has-mouse) {
+    .remove-item:hover i {
+        color: #ff6961;
+        transform: scale(1.12);
+    }
 }
 
 .quantity-controls .quantity {
@@ -604,11 +731,13 @@ header a:active {
     transition: 0.2s;
 }
 
-.checkout-btn:hover {
-    background-color: var(--button-hover-bg);
-    color: var(--button-hover-text);
-    box-shadow: 0px 0px 20px var(--glow-color);
-    transform: scale(1.03);
+:where(.has-mouse) {
+    .checkout-btn:hover {
+        background-color: var(--button-hover-bg);
+        color: var(--button-hover-text);
+        box-shadow: 0px 0px 20px var(--glow-color);
+        transform: scale(1.03);
+    }
 }
 
 .greyed-checkout-btn {
@@ -643,8 +772,10 @@ header a:active {
     font-weight: 600;
 }
 
-.store-link:hover {
-    text-decoration: underline;
+:where(.has-mouse) {
+    .store-link:hover {
+        text-decoration: underline;
+    }
 }
 
 /* ==========================================================================
@@ -767,9 +898,11 @@ header a:active {
     transition: color .2s ease, transform .2s ease;
 }
 
-.cart-drawer-close:hover {
-    color: var(--text-primary);
-    transform: scale(1.1);
+:where(.has-mouse) {
+    .cart-drawer-close:hover {
+        color: var(--text-primary);
+        transform: scale(1.1);
+    }
 }
 
 .cart-drawer-body {

@@ -95,11 +95,14 @@
     width: 100%;
 }
 
-.product-details button:hover {
-    background-color: var(--button-hover-bg);
-    color: var(--button-hover-text);
-    box-shadow: 0px 0px 20px var(--glow-color);
-    transform: scale(1.03);
+/* Mouse/trackpad only, so a tap on iOS doesn't leave the button enlarged. */
+:where(.has-mouse) {
+    .product-details button:hover {
+        background-color: var(--button-hover-bg);
+        color: var(--button-hover-text);
+        box-shadow: 0px 0px 20px var(--glow-color);
+        transform: scale(1.03);
+    }
 }
 
 @media (max-width: 768px) {

@@ -42,9 +42,12 @@
     transition: transform .3s ease, box-shadow .3s ease;
 }
 
-.product-card:hover {
-    transform: scale(1.03);
-    box-shadow: 0px 0px 20px var(--glow-color);
+/* Mouse/trackpad only, so a tap on iOS doesn't leave the card enlarged. */
+:where(.has-mouse) {
+    .product-card:hover {
+        transform: scale(1.03);
+        box-shadow: 0px 0px 20px var(--glow-color);
+    }
 }
 
 .product-card img {

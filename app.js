@@ -65,8 +65,7 @@ document.querySelectorAll('.hidden').forEach((element) => {
     });
     restartInactivityTimer();
 
-    // Lets the CSS slide the bar up by exactly its own height, leaving the
-    // watermark underneath it in view.
+    // Lets the CSS slide the bar up by exactly its own height.
     function measure() {
         bar.style.setProperty('--nav-shift', header.offsetHeight + 'px');
     }
@@ -112,10 +111,12 @@ document.querySelectorAll('.hidden').forEach((element) => {
 
 // Gallery images grow a further 40% after being hovered for 1 second. A
 // class (not a CSS animation) so the existing transform transition handles
-// both growing and shrinking back smoothly.
+// both growing and shrinking back smoothly. Mouse only (see .has-mouse
+// below): iOS fires mouseenter on a tap, which would leave it stuck enlarged.
 document.querySelectorAll('.artwork-item').forEach((item) => {
     let zoomTimer = null;
     item.addEventListener('mouseenter', () => {
+        if (!document.documentElement.classList.contains('has-mouse')) return;
         zoomTimer = setTimeout(() => item.classList.add('zoomed'), 1000);
     });
     item.addEventListener('mouseleave', () => {
@@ -123,6 +124,21 @@ document.querySelectorAll('.artwork-item').forEach((item) => {
         item.classList.remove('zoomed');
     });
 });
+
+// .has-mouse on <html> turns the site's :hover effects on (they're all
+// wrapped in :where(.has-mouse) { ... }). Set by real mouse movement and
+// cleared by a touch or pen tap, so a touchscreen laptop gets hover while
+// its mouse is in use, and phones never do. Media queries can't tell:
+// touchscreen laptops report (hover: none) even with a mouse attached.
+(function () {
+    const root = document.documentElement;
+    window.addEventListener('pointermove', (event) => {
+        if (event.pointerType === 'mouse') root.classList.add('has-mouse');
+    }, { passive: true });
+    window.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'mouse') root.classList.remove('has-mouse');
+    }, { passive: true });
+})();
 
 const yearElement = document.getElementById('year');
 if (yearElement) {

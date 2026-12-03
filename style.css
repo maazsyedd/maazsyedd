@@ -93,15 +93,30 @@
     transition: opacity .2s ease, transform .2s ease;
 }
 
-.tool-icon:hover svg,
 .tool-icon:focus-visible svg {
     transform: scale(1.12);
 }
 
-.tool-icon:hover::after,
 .tool-icon:focus-visible::after {
     opacity: 1;
     transform: translate(-50%, 0);
+}
+
+/* Hover effects only for a real mouse/trackpad: on touch screens iOS
+   treats a tap as a hover that sticks until you tap elsewhere. The same
+   guard wraps every :hover rule on the site. .has-mouse is set on <html>
+   by app.js once a real mouse moves (media queries like (hover: hover)
+   report "no hover" on touchscreen laptops even with a mouse). :where()
+   keeps the guard from adding specificity. */
+:where(.has-mouse) {
+    .tool-icon:hover svg {
+        transform: scale(1.12);
+    }
+
+    .tool-icon:hover::after {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
 }
 
 .store-card {
@@ -138,10 +153,12 @@
     font-size: clamp(1rem, 2.4vw, 1.6rem);
 }
 
-.box:hover {
-    transform: translateY(-5%);
-    transition: .3s ease-in-out;
-    box-shadow: inset 0px 0px 5000px var(--shadow-color);
+:where(.has-mouse) {
+    .box:hover {
+        transform: translateY(-5%);
+        transition: .3s ease-in-out;
+        box-shadow: inset 0px 0px 5000px var(--shadow-color);
+    }
 }
 
 .box-shadow {
@@ -156,8 +173,10 @@
     z-index: 0;
 }
 
-.box-shadow:hover {
-    box-shadow: 0px 10px 50px var(--shadow-color);
+:where(.has-mouse) {
+    .box-shadow:hover {
+        box-shadow: 0px 10px 50px var(--shadow-color);
+    }
 }
 
 .current-projects {
@@ -186,8 +205,10 @@
     text-decoration: none;
 }
 
-.project-info p a:hover {
-    text-decoration: underline;
+:where(.has-mouse) {
+    .project-info p a:hover {
+        text-decoration: underline;
+    }
 }
 
 /* Featured Projects Styling */
@@ -254,10 +275,12 @@
     font-weight: 600;
 }
 
-.project a.project-link:hover,
-.artwork-caption a.project-link:hover {
-    color: var(--text-primary);
-    text-decoration-color: currentColor;
+:where(.has-mouse) {
+    .project a.project-link:hover,
+    .artwork-caption a.project-link:hover {
+        color: var(--text-primary);
+        text-decoration-color: currentColor;
+    }
 }
 
 .project-image {
@@ -398,21 +421,23 @@ body > .hidden:has(> .artwork-caption) {
     transition: transform .3s ease, box-shadow .3s ease;
 }
 
-.artwork-item:hover {
-    position: relative;
-    z-index: 2;
-}
+:where(.has-mouse) {
+    .artwork-item:hover {
+        position: relative;
+        z-index: 2;
+    }
 
-.artwork-item:hover img,
-.artwork-item:hover video {
-    transform: scale(1.15);
-    box-shadow: 0px 0px 20px var(--glow-color);
-}
+    .artwork-item:hover img,
+    .artwork-item:hover video {
+        transform: scale(1.15);
+        box-shadow: 0px 0px 20px var(--glow-color);
+    }
 
-/* Added by app.js after 1s of hovering: another 40% on top of the 1.15. */
-.artwork-item.zoomed img,
-.artwork-item.zoomed video {
-    transform: scale(1.61);
+    /* Added by app.js after 1s of hovering: another 40% on top of the 1.15. */
+    .artwork-item.zoomed img,
+    .artwork-item.zoomed video {
+        transform: scale(1.61);
+    }
 }
 
 /* Gallery row with four images instead of three; 2x2 on phones. */
@@ -431,14 +456,16 @@ body > .hidden:has(> .artwork-caption) {
    gallery (1.15 -> 1.53, 1.61 -> 2.15). Desktop only: on phones the 2x2
    tiles are already larger than 3-column ones. */
 @media (min-width: 769px) {
-    .artwork-cols-4 .artwork-item:hover img,
-    .artwork-cols-4 .artwork-item:hover video {
-        transform: scale(1.53);
-    }
+    :where(.has-mouse) {
+        .artwork-cols-4 .artwork-item:hover img,
+        .artwork-cols-4 .artwork-item:hover video {
+            transform: scale(1.53);
+        }
 
-    .artwork-cols-4 .artwork-item.zoomed img,
-    .artwork-cols-4 .artwork-item.zoomed video {
-        transform: scale(2.15);
+        .artwork-cols-4 .artwork-item.zoomed img,
+        .artwork-cols-4 .artwork-item.zoomed video {
+            transform: scale(2.15);
+        }
     }
 }
 
@@ -470,10 +497,12 @@ body > .hidden:has(> .artwork-caption) {
     transition: width .35s ease, height .35s ease, box-shadow .35s ease;
 }
 
-.artwork-thumbs .artwork-item:hover img {
-    width: 280%;
-    height: calc(280% / (var(--ar)));
-    transform: translate(-50%, -50%);
+:where(.has-mouse) {
+    .artwork-thumbs .artwork-item:hover img {
+        width: 280%;
+        height: calc(280% / (var(--ar)));
+        transform: translate(-50%, -50%);
+    }
 }
 
 /* Edge tiles grow inward so the preview doesn't run off the content edge.
@@ -517,49 +546,149 @@ body > .hidden:has(> .artwork-caption) {
     }
 }
 
-/* Collapsible "Build log" under a gallery row (native <details>). Same
-   width as the caption/row so it lines up with their left edge. */
+/* Peek-and-expand "Build log" under a gallery row. Same width as the
+   caption/row so it lines up with their left edge. Collapsed, the panel
+   shows its top 140px fading into the page, with the toggle centred on the
+   fade; build-log.js animates the height and flips .is-open. */
 .build-log {
     width: min(calc(100% - 2 * var(--content-gutter)), var(--content-max));
     margin: 0 auto 24px;
 }
 
-.build-log summary {
-    display: inline-flex;
+/* Centred "BUILD LOG" section label between hairlines, marking where the
+   project's build log starts. */
+.build-log-heading {
+    display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 0.35rem 0.8rem;
-    border: 1px solid var(--text-faint);
-    border-radius: 999px;
-    color: var(--text-primary);
-    font-size: clamp(0.8rem, 1.8vw, 0.9rem);
-    font-weight: 500;
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-    transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+    gap: 14px;
+    margin: clamp(0.5rem, 2vw, 1rem) 0 0.25rem;
+    color: var(--text-secondary);
+    font-size: clamp(0.7rem, 1.6vw, 0.8rem);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
 }
 
-.build-log summary::-webkit-details-marker {
+.build-log-heading::before,
+.build-log-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--text-faint);
+    opacity: 0.5;
+}
+
+.build-log-panel {
+    /* Keeps the note's top margin inside the panel whether or not it clips,
+       so the content doesn't shift when overflow switches to visible. */
+    display: flow-root;
+    position: relative;
+    height: var(--peek, 140px); /* build-log.js sets --peek per width */
+    overflow: hidden;
+    transition: height .45s ease;
+}
+
+/* Middle step of a two-step panel (data-step-rows): clipped only at the
+   bottom, so the hover-enlarge on the visible rows can still spill out
+   above and to the sides. */
+.build-log.is-mid .build-log-panel {
+    overflow: visible;
+    clip-path: inset(-100vh -100vw 0 -100vw);
+}
+
+/* Fully open and settled: let the hover-enlarge spill out again. */
+.build-log.is-settled .build-log-panel {
+    overflow: visible;
+}
+
+.build-log-panel::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--peek-fade, 110px); /* from the tile row's top down */
+    background: linear-gradient(to bottom, transparent, var(--bg-page));
+    pointer-events: none;
+    transition: opacity .3s ease, background .35s ease;
+}
+
+.build-log.is-open .build-log-panel::after {
+    opacity: 0;
+}
+
+/* Images past the first row stay unrendered (so their lazy-load never
+   fires) until the panel is opened for the first time. */
+.build-log:not(.is-revealed) .build-log-images .artwork-item:nth-child(n + 5) {
     display: none;
 }
 
-.build-log summary:hover {
+/* Sized entirely in em off a fluid font-size, so the pill scales with the
+   viewport like the text and images around it. */
+.build-log-toggle {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    width: fit-content;
+    margin: -2.6em auto 0;
+    padding: 0.35em 0.9em;
+    border: 1px solid var(--text-faint);
+    border-radius: 999px;
+    background-color: var(--bg-page);
     color: var(--text-primary);
-    background-color: var(--bg-surface);
+    font: inherit;
+    font-size: clamp(0.76rem, 1.6vw, 0.9rem);
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease, margin-top .45s ease;
 }
 
-.build-log summary:focus-visible {
+/* Invisible padding round the pill so it stays easy to tap while looking
+   small. */
+.build-log-toggle::before {
+    content: "";
+    position: absolute;
+    inset: -10px -6px;
+}
+
+.build-log.is-open .build-log-toggle {
+    margin-top: 1.2em;
+}
+
+:where(.has-mouse) {
+    .build-log-toggle:hover {
+        color: var(--text-primary);
+        background-color: var(--bg-surface);
+    }
+}
+
+.build-log-toggle:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
 .build-log-chevron {
+    width: 0.8em;
+    height: 0.8em;
     transition: transform .2s ease;
 }
 
-.build-log[open] .build-log-chevron {
+.build-log.is-open .build-log-chevron {
     transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .build-log-panel,
+    .build-log-toggle {
+        transition: none;
+    }
 }
 
 .build-log-note {
@@ -615,40 +744,40 @@ body > .hidden:has(> .artwork-caption) {
     transition: opacity .2s ease;
 }
 
-.build-log-images .artwork-item:hover .build-log-stage {
-    opacity: 0;
+:where(.has-mouse) {
+    .build-log-images .artwork-item:hover .build-log-stage {
+        opacity: 0;
+    }
 }
 
 /* Build-log hover-enlarge is 25% stronger than the gallery's: 1.15 -> 1.44,
    then 1.61 -> 2.01 after 1s (app.js adds .zoomed). */
 @media (min-width: 769px) {
-    .build-log-images .artwork-item:hover img {
-        transform: scale(1.44);
-    }
+    :where(.has-mouse) {
+        .build-log-images .artwork-item:hover img {
+            transform: scale(1.44);
+        }
 
-    .build-log-images .artwork-item.zoomed img {
-        transform: scale(2.01);
+        .build-log-images .artwork-item.zoomed img {
+            transform: scale(2.01);
+        }
     }
 }
 
-/* Phones: one row that scrolls sideways inside the dropdown. The scroller
-   clips anything that grows, so the hover-enlarge is turned off here. */
+/* Phones: the same 3-column grid and gap as the showcase row above, so the
+   tiles line up with it at the same size. Hover-enlarge is off here. */
 @media (max-width: 768px) {
     .build-log-images {
-        display: flex;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        gap: 10px;
-        padding-bottom: 8px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(14px, 2vw, 24px);
     }
 
-    .build-log-images .artwork-item {
-        flex: 0 0 auto;
+    /* Collapsed peek: only the first row (3 tiles here) is rendered. */
+    .build-log:not(.is-revealed) .build-log-images .artwork-item:nth-child(4) {
+        display: none;
     }
 
     .build-log-images img {
-        width: auto;
-        height: 156px;
         box-shadow: none;
     }
 

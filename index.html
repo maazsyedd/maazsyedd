@@ -19,13 +19,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://kit.fontawesome.com">
     <link rel="preconnect" href="https://ka-f.fontawesome.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap">
-    <link rel="stylesheet" href="shared.css?v=20261001y">
-    <link rel="stylesheet" href="style.css?v=20261129g">
-    <script src="app.js?v=20261001y" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap">
+    <link rel="stylesheet" href="shared.css?v=20261203k">
+    <link rel="stylesheet" href="style.css?v=20261203j">
+    <script src="app.js?v=20261203k" defer></script>
     <!-- <script src="smooth-scroll.js?v=20261001y" defer></script> -->
     <script src="https://kit.fontawesome.com/ceed7b02ce.js" crossorigin="anonymous" defer></script>
     <script src="cart.js?v=20261001y" defer></script>
+    <script src="build-log.js?v=20261203i" defer></script>
 </head>
 <body>
     <div class = "hidden">
@@ -57,7 +58,6 @@
                 </a>
                 -->
             </div>
-            <p class="watermark">Created and designed by Maaz Syed, <span id="year"></span></p>
         </header>
     </div>
     
@@ -101,10 +101,9 @@
 
 <!-- artwork section -->
 
-<h1></h1>
     <div class = "hidden" id="gallery">
         <div class="artwork-caption">
-            <p>Additional renders of the competition-winning design, including the upgraded shipped variant, and a custom variant firing its rocket booster.</p>
+            <p>Additional renders, including the upgraded shipped variant and a custom variant firing its rocket booster.</p>
         </div>
         <div class = "artwork-display">
             <div class="artwork-item"><img src="assets/Hammerhead 4.jpg" width="1639" height="802" loading="lazy"></div>
@@ -116,9 +115,10 @@
                 </video>
             </div>
         </div>
-        <details class="build-log">
-            <summary>Build log <svg class="build-log-chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-            <p class="build-log-note">Full write-up coming soon!</p>
+        <div class="build-log" data-step-rows="2">
+            <h4 class="build-log-heading">Build log</h4>
+            <div class="build-log-panel" id="build-log-hammerhead" inert>
+            <p class="build-log-note">Full write-up coming soon</p>
             <!-- Case-study text goes here. -->
             <div class="build-log-images">
                 <div class="artwork-item"><img src="assets/build-log/hammerhead/01-hammerhead-wip.jpg" width="968" height="738" alt="" loading="lazy"></div>
@@ -139,7 +139,9 @@
                 <div class="artwork-item"><span class="build-log-stage">Final</span><img src="assets/build-log/hammerhead/16-hammerhead-wip.jpg" width="1600" height="900" alt="" loading="lazy"></div>
                 <div class="artwork-item"><span class="build-log-stage">In-Game Import</span><img src="assets/build-log/hammerhead/17-hammerhead-wip.jpg" width="1600" height="778" alt="" loading="lazy"></div>
             </div>
-        </details>
+            </div>
+            <button type="button" class="build-log-toggle" aria-expanded="false" aria-controls="build-log-hammerhead"><span class="build-log-toggle-label">See the process</span> <svg class="build-log-chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
     </div>
 
     <div class = "hidden">
@@ -160,9 +162,10 @@
             <div class="artwork-item"><img src="assets/Razor-88 (3).jpg" width="1370" height="771" loading="lazy"></div>
             <div class="artwork-item"><img src="assets/Razor-88 (4).jpg" width="1370" height="771" loading="lazy"></div>
         </div>
-        <details class="build-log">
-            <summary>Build log <svg class="build-log-chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-            <p class="build-log-note">Full write-up coming soon!</p>
+        <div class="build-log">
+            <h4 class="build-log-heading">Build log</h4>
+            <div class="build-log-panel" id="build-log-razor-88" inert>
+            <p class="build-log-note">Full write-up coming soon</p>
             <!-- Case-study text goes here. -->
             <div class="build-log-images">
                 <div class="artwork-item"><img src="assets/build-log/razor-88/01-razor-88-wip.jpg" width="1082" height="694" alt="" loading="lazy"></div>
@@ -176,7 +179,9 @@
                 <div class="artwork-item"><img src="assets/build-log/razor-88/09-razor-88-wip.jpg" width="1331" height="642" alt="" loading="lazy"></div>
                 <div class="artwork-item"><img src="assets/build-log/razor-88/10-razor-88-wip.jpg" width="1435" height="657" alt="" loading="lazy"></div>
             </div>
-        </details>
+            </div>
+            <button type="button" class="build-log-toggle" aria-expanded="false" aria-controls="build-log-razor-88"><span class="build-log-toggle-label">See the process</span> <svg class="build-log-chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
     </div>
 
     <div class = "hidden">
@@ -188,14 +193,10 @@
             <div class="caption-title">
                 <h3><a class="project-link" href="https://www.roblox.com/games/89490838554710/Wheelie-District" target="_blank" rel="noopener">Wheelie District</a></h3>
                 <!-- Rounded from Roblox's public API, Oct 2026: 81.2M visits, 418.8K favorites, 91% (48.9K up / 4.6K down). -->
-                <div class="project-tags">
-                    <span class="tag">80M+ Visits</span>
-                    <span class="tag">400K+ Favorites</span>
-                    <span class="tag">91% Rating</span>
-                </div>
             </div>
             <p class="caption-role">3D Modeler</p>
             <p class="caption-date">Jun 2026 - Aug 2026</p>
+            <p>Recurring commissions for a live multiplayer game with 80M+ visits: hypercars, police vehicles and dirt bikes, built to the studio's in-game spec.</p>
         </div>
         <div class = "artwork-display artwork-thumbs">
             <div class="artwork-item" style="--ar: 1588 / 766"><img src="assets/mclaren-765lt.jpg" width="1588" height="766" loading="lazy" alt="McLaren 765LT"></div>
@@ -302,6 +303,21 @@
     </div>
 
 
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <p class="footer-status">Always evolving. New case studies, build logs, and redesigns ship regularly.</p>
+            <div class="footer-contact">
+                <p class="footer-label">Work &amp; commissions</p>
+                <a class="footer-email" href="mailto:hello@maazsyed.dev">hello@maazsyed.dev</a>
+            </div>
+            <div class="footer-bottom">
+                <a href="https://www.linkedin.com/in/maazsyedd/" class="footer-social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                <span class="footer-sep" aria-hidden="true">·</span>
+                <p class="footer-credit">Designed and built by Maaz Syed · © <span id="year"></span></p>
+            </div>
+        </div>
+    </footer>
 
 </body>
 </html>

@@ -86,8 +86,11 @@ body.checkout-page .header {
     text-decoration: none;
 }
 
-.section-link:hover {
-    text-decoration: underline;
+/* Mouse/trackpad only, so taps on iOS don't leave hover styles stuck. */
+:where(.has-mouse) {
+    .section-link:hover {
+        text-decoration: underline;
+    }
 }
 
 .section-subtext {
@@ -115,8 +118,10 @@ body.checkout-page .header {
     color: #fff;
 }
 
-.express-btn:hover {
-    opacity: 0.9;
+:where(.has-mouse) {
+    .express-btn:hover {
+        opacity: 0.9;
+    }
 }
 
 .shop-pay { background-color: #5a31f4; }
