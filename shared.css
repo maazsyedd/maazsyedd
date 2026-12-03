@@ -438,24 +438,17 @@ header a:active {
     }
 }
 
-/* Touch-sized screens: taller tap area on the email (~44px). */
-@media (max-width: 768px) {
-    .footer-email,
-    .footer-email:link,
-    .footer-email:visited {
-        padding: 1.1rem 0.4rem;
-    }
+/* Same layout at every width. The email's tap area is stretched by an
+   invisible box (~48px tall on phones) instead of extra padding, so it
+   doesn't change the footer's spacing. */
+.footer-email {
+    position: relative;
 }
 
-/* Phones: the bottom row stacks, icon above the credit. */
-@media (max-width: 480px) {
-    .footer-bottom {
-        flex-direction: column;
-    }
-
-    .footer-sep {
-        display: none;
-    }
+.footer-email::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.25rem;
 }
 
 /* Light/dark mode toggle — Apple-inspired oval switch */
