@@ -142,10 +142,28 @@ document.querySelectorAll('.build-log').forEach((log) => {
         }
     }
 
+    // Click tracking: one beacon per open, sent on the press that opens the
+    // panel from closed (so a two-step panel counts once). /t/ paths don't
+    // exist on the site; they only show up in the analytics' top paths.
+    const TRACK_PATHS = {
+        'build-log-hammerhead': '/t/hammerhead-process',
+        'build-log-razor-88': '/t/razor88-process',
+    };
+    function trackOpen() {
+        const path = TRACK_PATHS[panel.id];
+        if (!path) return;
+        try {
+            navigator.sendBeacon(path);
+        } catch (e) {}
+    }
+
     button.addEventListener('click', () => {
         if (state === 'open') {
             close();
-        } else if (state === 'closed' && stepRows > 0 && openMid()) {
+            return;
+        }
+        if (state === 'closed') trackOpen();
+        if (state === 'closed' && stepRows > 0 && openMid()) {
             // stays at the middle step until the next press
         } else {
             open();
