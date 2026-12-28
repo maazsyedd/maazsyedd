@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Console homepage</title>
+<meta name="claude:search" content="Homepage prototype for a 3D artist portfolio, laid out like a dark software console. Pick a project from the list, swipe through its renders and read its details in the side panel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+
+.hero{padding-block:clamp(36px,6vw,72px) clamp(36px,6vw,80px)}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr) 270px;align-items:start}
+.list,.info{background:var(--p1);border-radius:14px;margin-top:44px}
+.list{padding:18px 26px 18px 10px;margin-right:-16px}
+.list p{padding:14px 12px 6px;color:var(--dim);font-size:13px}
+.list p:first-child{padding-top:2px}
+.list button{display:block;width:100%;min-height:44px;padding:8px 12px;border-radius:9px;font-size:15px;color:#c9c9ce}
+.list button[aria-pressed=true]{background:var(--p3);color:#fff}
+.main{position:relative;z-index:1;background:var(--p2);border-radius:16px;padding:26px;box-shadow:0 0 60px 10px #000}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.head h2{font-size:24px}
+.arrows{display:flex;gap:6px}.arrows button{width:44px;height:44px;border-radius:50%;background:var(--p3);text-align:center}
+.stage{border-radius:10px;background:#000}.stage>*{width:100%;aspect-ratio:16/9}
+.thumbs{display:flex;gap:8px;margin-top:12px}
+.thumbs button{flex:0 1 116px;aspect-ratio:16/10;border-radius:7px;overflow:hidden;opacity:.5;transition:opacity .2s}
+.thumbs [aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--on)}
+.info{padding:22px 22px 14px 40px;margin-left:-16px;font-size:15px}
+.info dl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 12px;margin:0 0 18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.info dt{color:var(--dim)}.info dd{margin:0}
+.info>p{color:#c9c9ce}
+.facts{margin-top:clamp(80px,11vw,144px)}
+@media(max-width:1000px){.app{grid-template-columns:minmax(0,1fr)}
+.list{display:flex;overflow-x:auto;gap:4px;margin:0 -20px;padding:0 20px 14px;background:none;scrollbar-width:none}.list::-webkit-scrollbar{display:none}.list p{display:none}.list button{width:auto;flex:none;padding:0 16px;border-radius:99px}
+.info{margin:0 14px;padding:22px 20px 14px;border-radius:0 0 14px 14px}}
+@media(max-width:640px){.main{padding:16px 12px 12px}.head{padding-left:6px;margin-bottom:12px}.head h2{font-size:21px}.arrows{display:none}.info{margin:0 10px}}
+</style></head><body id="top">
+<header class="top"><nav class="wrap"><a class="logo" href="#top">maaz.</a><a href="#work">Work</a><a href="https://www.linkedin.com/in/maazsyedd/">LinkedIn</a><a class="pill" href="#contact">Contact</a></nav></header>
+<main>
+<section class="wrap hero"><h1>Maaz Syed<br>3D artist and computer engineering student</h1>
+<div class="cta"><a class="pill next" href="#work">See the work</a><span class="dim">Made in Blender, at TMU in Toronto</span></div></section>
+<section class="wrap app" id="work" aria-label="Project viewer">
+<div class="list" id="list"></div>
+<div class="main"><div class="head"><div><h2 id="name"></h2><p class="dim" id="type"></p></div><div class="arrows"><button id="prev" aria-label="Previous render">←</button><button id="next" aria-label="Next render">→</button></div></div>
+<div class="snap stage" id="stage" tabindex="0" aria-label="Renders"></div><div class="thumbs" id="thumbs"></div></div>
+<aside class="info" id="info" aria-live="polite"></aside></section>
+<section class="wrap facts"><div><b>80M+</b><p>plays on Wheelie District, the live game I build vehicles for</p></div><div><b>200+ hrs</b><p>spent recreating the AMP Mansion, interior included</p></div><div><b>Top-voted</b><p>vehicle of Jailbreak’s 2024–2025 design competition cycle</p></div></section>
+</main>
+<footer id="contact"><div class="wrap"><p class="dim">Work and commissions</p><a class="mail" href="mailto:hello@maazsyed.dev">hello@maazsyed.dev</a>
+<div class="end"><span>Designed and built by Maaz Syed</span><a class="go" href="https://www.linkedin.com/in/maazsyedd/">LinkedIn</a></div></div></footer>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i);let cur=0,n=0;
+const groups=[...new Set(WORK.map(w=>w.group))];
+$('list').innerHTML=groups.map(g=>`<p>${g}</p>`+WORK.map((w,i)=>w.group===g?`<button data-i="${i}">${w.name}</button>`:'').join('')).join('');
+const mark=k=>{n=k;[...$('thumbs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k))};
+const to=k=>{const s=$('stage'),c=s.children.length;k=(k+c)%c;s.scrollTo({left:k*s.clientWidth,behavior:'smooth'})};
+const show=i=>{cur=i;const w=WORK[i];
+ [...$('list').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+ $('name').textContent=w.name;$('type').textContent=w.type;
+ $('stage').innerHTML=w.img.map((s,k)=>`<img src="${A+s}" alt="${w.name}, render ${k+1}">`).join('');
+ $('stage').scrollTo({left:0,behavior:'instant'});
+ $('thumbs').innerHTML=w.img.map((s,k)=>`<button data-k="${k}" aria-label="Render ${k+1}"><img src="${A+s}" alt=""></button>`).join('');
+ const rows=[['Group',w.group],['Role',w.role],['Date',w.date],['Renders',w.img.length]].filter(r=>r[1]);
+ $('info').innerHTML=`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl><p>${w.text}</p>${w.link?`<a class="go" href="${w.link[1]}">${w.link[0]}</a>`:''}`;
+ mark(0)};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);if($('list').scrollWidth>$('list').clientWidth)$('list').scrollTo({left:b.offsetLeft-60,behavior:'smooth'})}};
+$('thumbs').onclick=e=>{const b=e.target.closest('button');if(b)to(+b.dataset.k)};
+$('prev').onclick=()=>to(n-1);$('next').onclick=()=>to(n+1);
+$('stage').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();to(n+d)}};
+$('stage').onscroll=e=>{const k=Math.round(e.target.scrollLeft/e.target.clientWidth);if(k!==n)mark(k)};
+show(0)}</script></body></html>

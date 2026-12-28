@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build log homepage</title>
+<meta name="claude:search" content="Homepage prototype for a 3D artist portfolio, built around a scrubbable timeline. Drag through each saved stage of a car model from first shapes to finished game asset, then open other projects from a list.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+
+.hero{padding-block:clamp(32px,5vw,64px) clamp(28px,4vw,48px)}
+.rig{background:var(--p2);border-radius:16px;padding:clamp(12px,2vw,26px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.seg{display:flex;background:var(--p1);border-radius:99px;padding:3px}
+.seg button{min-height:44px;padding:0 16px;border-radius:99px;color:var(--dim);font-size:15px}
+.seg [aria-pressed=true]{background:var(--p3);color:#fff}
+.view{position:relative;aspect-ratio:2/1;border-radius:10px;overflow:hidden;background:#000}
+.view img{position:absolute;inset:0;opacity:0}.view img.on{opacity:1}
+.scrub{position:relative;margin-top:22px;height:84px;touch-action:pan-y}
+.bars{display:flex;align-items:flex-end;height:100%;gap:2px;border-bottom:1px solid var(--line)}
+.bars i{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.bars i::before{content:"";width:5px;height:44%;background:#3a3a3f;transition:height .18s}
+.bars i.past::before{background:#2f4a99}.bars i.now::before{height:100%;background:var(--on)}
+.scrub input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.scrub:has(:focus-visible){outline:2px solid var(--on);outline-offset:6px;border-radius:4px}
+.stages{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px;font-size:14px;color:var(--dim)}
+.stages button{min-height:44px}.stages [aria-pressed=true]{color:#fff}
+.facts,.index{margin-top:clamp(80px,11vw,144px)}
+.index h2{margin-bottom:36px}
+.row{border-top:1px solid var(--line)}
+.row summary{display:grid;grid-template-columns:104px minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 20px;gap:24px;align-items:center;padding:14px 0;cursor:pointer;list-style:none}
+.row summary::-webkit-details-marker{display:none}
+.row summary img{aspect-ratio:16/10;border-radius:7px}
+.row summary::after{content:"+";font-size:24px;color:var(--dim);line-height:1}.row[open] summary::after{content:"–"}
+.row .open{padding:6px 0 32px}.row .open p{max-width:62ch;color:#c9c9ce}
+.row .snap{gap:12px;margin-top:18px}.row .snap img{width:min(560px,84%);height:auto;aspect-ratio:16/9;border-radius:10px}
+@media(max-width:700px){.view{aspect-ratio:4/3}.row summary{grid-template-columns:84px minmax(0,1fr) 20px;gap:16px}.row summary span{display:none}.stages{gap:0 18px}}
+</style></head><body id="top">
+<header class="top"><nav class="wrap"><a class="logo" href="#top">maaz.</a><a href="#work">Work</a><a href="https://www.linkedin.com/in/maazsyedd/">LinkedIn</a><a class="pill" href="#contact">Contact</a></nav></header>
+<main>
+<section class="wrap hero"><h1>Maaz Syed makes 3D vehicles<br>Drag to watch one get built</h1></section>
+<section class="wrap" aria-label="Build timeline"><div class="rig"><div class="head"><div><h3 id="stage" aria-live="polite"></h3><p class="dim" id="count"></p></div><div class="seg" id="seg"></div></div>
+<div class="view" id="view"></div><div class="scrub"><div class="bars" id="bars"></div><input type="range" id="range" min="0" value="0" aria-label="Build stage"></div><div class="stages" id="stages"></div></div></section>
+<section class="wrap facts"><div><b>80M+</b><p>plays on Wheelie District, the live game I build vehicles for</p></div><div><b>200+ hrs</b><p>spent recreating the AMP Mansion, interior included</p></div><div><b>Top-voted</b><p>vehicle of Jailbreak’s 2024–2025 design competition cycle</p></div></section>
+<section class="wrap index" id="work"><h2>All the work<br>that made it out of Blender</h2><div id="rows"></div></section></main>
+<footer id="contact"><div class="wrap"><p class="dim">Work and commissions</p><a class="mail" href="mailto:hello@maazsyed.dev">hello@maazsyed.dev</a>
+<div class="end"><span>Designed and built by Maaz Syed</span><a class="go" href="https://www.linkedin.com/in/maazsyedd/">LinkedIn</a></div></div></footer>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i);let b,timer;
+const stop=()=>clearInterval(timer);
+const at=k=>{$('range').value=k;const s=b.stages.filter(x=>x[0]<=k).pop();
+ [...$('view').children].forEach((x,i)=>x.classList.toggle('on',i===k));
+ [...$('bars').children].forEach((x,i)=>x.className=i===k?'now':i<k?'past':'');
+ [...$('stages').children].forEach(x=>x.setAttribute('aria-pressed',+x.dataset.k===s[0]));
+ $('stage').textContent=s[1];$('range').setAttribute('aria-valuetext',`${s[1]}, image ${k+1}`);$('count').textContent=`${b.name}, image ${k+1} of ${b.frames.length}`};
+const load=id=>{stop();b=BUILDS[id];
+ $('seg').innerHTML=Object.entries(BUILDS).map(([k,v])=>`<button data-b="${k}" aria-pressed="${k===id}">${v.name}</button>`).join('');
+ $('view').innerHTML=b.frames.map(f=>`<img src="${A+f}" alt="">`).join('');
+ $('bars').innerHTML=b.frames.map(()=>'<i></i>').join('');
+ $('stages').innerHTML=b.stages.map(s=>`<button data-k="${s[0]}">${s[1]}</button>`).join('');
+ $('range').max=b.frames.length-1;at(0);
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let k=0;timer=setInterval(()=>{if(++k>=b.frames.length)return stop();at(k)},650)}};
+$('range').oninput=e=>{stop();at(+e.target.value)};$('range').onpointerdown=stop;
+$('seg').onclick=e=>{const x=e.target.closest('button');if(x)load(x.dataset.b)};
+$('stages').onclick=e=>{const x=e.target.closest('button');if(x){stop();at(+x.dataset.k)}};
+$('rows').innerHTML=WORK.map(w=>`<details class="row"><summary><img src="${A+w.img[0]}" alt=""><h3>${w.name}</h3><span class="dim">${w.type}</span><span class="dim">${w.date||w.group}</span></summary><div class="open"><p>${w.text}</p>${w.link?`<a class="go" href="${w.link[1]}">${w.link[0]}</a>`:''}<div class="snap">${w.img.map((s,k)=>`<img src="${A+s}" alt="${w.name}, render ${k+1}">`).join('')}</div></div></details>`).join('');
+load('hammerhead')}</script></body></html>

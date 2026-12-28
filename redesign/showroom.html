@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Showroom homepage</title>
+<meta name="claude:search" content="Homepage prototype for a 3D artist portfolio, like a dark cinematic showroom. A rocket car fires its booster up top, and tall product cards below open full sets of renders.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+
+.hero{padding-block:clamp(32px,5vw,64px) 28px}
+.film{position:relative;height:min(74vh,720px);overflow:hidden}
+.film video{object-position:62% 60%}
+.film::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000,transparent 22%,transparent 72%,#000)}
+.film p{position:absolute;z-index:1;bottom:20px;left:max(20px,(100% - 1240px)/2)}
+section.set{margin-top:clamp(80px,11vw,150px)}
+.set h2{margin-bottom:clamp(32px,5vw,60px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card>button:first-child{display:block;width:100%;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--p1);margin-bottom:20px}
+.two .card>button:first-child{aspect-ratio:3/2}
+.card img{filter:grayscale(1) contrast(1.05) brightness(.85);transition:filter .6s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.card.lit img{filter:none}
+.card p{color:var(--dim);max-width:44ch;margin-top:4px}
+@media(hover:hover){.card:hover img{filter:none;transform:scale(1.03)}}
+dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#000;color:var(--ink)}
+dialog .bar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;height:72px;background:#000}
+dialog .wrap>p{max-width:62ch;color:var(--dim)}
+dialog .pics{display:grid;gap:14px;margin-block:28px 60px}dialog .pics img{height:auto;border-radius:10px}
+@media(max-width:760px){.cards,.two{grid-template-columns:minmax(0,1fr)}.film{height:58vh}.card>button:first-child{aspect-ratio:1}}
+</style></head><body id="top">
+<header class="top"><nav class="wrap"><a class="logo" href="#top">maaz.</a><a href="#work">Work</a><a href="https://www.linkedin.com/in/maazsyedd/">LinkedIn</a><a class="pill" href="#contact">Contact</a></nav></header>
+<main>
+<section class="wrap hero"><h1>I’m Maaz Syed<br>I build machines in 3D</h1></section>
+<div class="film"><video autoplay muted loop playsinline poster="../assets/rocket-hammerhead-poster.jpg" aria-label="AFM-42 Hammerhead firing its rocket booster" src="../assets/rocket-hammerhead.mp4"></video><p>AFM-42 Hammerhead <span class="dim">rocket variant</span></p></div>
+<section class="wrap set" id="work"><h2>My own designs<br>and machines I couldn’t leave alone</h2><div class="cards">
+<article class="card "><button data-open="razor" aria-label="Open Razor-88"><img src="../assets/Razor-88 (4).jpg" alt="Razor-88" style="object-position:72% 50%"></button><h3>Razor-88</h3><p>Retro-futuristic drop-top with a little C4 Corvette and Testarossa in it.</p><button class="go" data-open="razor">View renders</button></article>
+<article class="card "><button data-open="ducati" aria-label="Open Ducati Panigale V4"><img src="../assets/ducati.jpg" alt="Ducati Panigale V4" style="object-position:50% 50%"></button><h3>Ducati Panigale V4</h3><p>Stylized low-poly superbike on a reflective studio floor.</p><button class="go" data-open="ducati">View renders</button></article>
+<article class="card "><button data-open="tourbillon" aria-label="Open Bugatti Tourbillon"><img src="../assets/Tourbillon.jpg" alt="Bugatti Tourbillon" style="object-position:62% 50%"></button><h3>Bugatti Tourbillon</h3><p>Bugatti’s V16 hybrid hypercar, recreated.</p><button class="go" data-open="tourbillon">View renders</button></article>
+</div></section>
+<section class="wrap set"><h2>Commissioned work<br>for live games and clients</h2><div class="cards two">
+<article class="card "><button data-open="wheelie" aria-label="Open Wheelie District"><img src="../assets/bugatti-chiron-super-sport.jpg" alt="Wheelie District" style="object-position:50% 50%"></button><h3>Wheelie District</h3><p>Hypercars, police vehicles and dirt bikes for a multiplayer game with 80M+ plays.</p><button class="go" data-open="wheelie">View renders</button></article>
+<article class="card "><button data-open="amp" aria-label="Open AMP Mansion"><img src="../assets/amp-mansion-1.jpg" alt="AMP Mansion" style="object-position:50% 50%"></button><h3>AMP Mansion</h3><p>A celebrity’s mansion rebuilt over 200+ hours, with a complete interior.</p><button class="go" data-open="amp">View renders</button></article>
+</div></section>
+<section class="wrap set"><h2>One shipped in a live game<br>One has room to park it</h2><div class="cards two">
+<article class="card "><button data-open="hammerhead" aria-label="Open AFM-42 Hammerhead"><img src="../assets/Hammerhead 2.jpg" alt="AFM-42 Hammerhead" style="object-position:50% 50%"></button><h3>AFM-42 Hammerhead</h3><p>Top-voted vehicle of the 2024–2025 cycle, shipped in Jailbreak by its developers.</p><button class="go" data-open="hammerhead">View renders</button></article>
+<article class="card "><button data-open="house" aria-label="Open Modern Residence"><img src="../assets/house exterior.jpg" alt="Modern Residence" style="object-position:40% 50%"></button><h3>Modern Residence</h3><p>Glass-walled car gallery, floating staircase and a poolside terrace.</p><button class="go" data-open="house">View renders</button></article>
+</div></section></main>
+<dialog id="dlg" aria-labelledby="dn"><div class="wrap"><div class="bar"><h3 id="dn"></h3><button class="pill" id="shut">Close</button></div><p id="dt"></p><a class="go" id="dl"></a><div class="pics" id="dp"></div></div></dialog>
+<footer id="contact"><div class="wrap"><p class="dim">Work and commissions</p><a class="mail" href="mailto:hello@maazsyed.dev">hello@maazsyed.dev</a>
+<div class="end"><span>Designed and built by Maaz Syed</span><a class="go" href="https://www.linkedin.com/in/maazsyedd/">LinkedIn</a></div></div></footer>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i),d=$('dlg');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const w=WORK.find(x=>x.id===b.dataset.open);
+ $('dn').textContent=w.name;$('dt').textContent=w.text;$('dl').hidden=!w.link;$('dl').style.display=w.link?'':'none';if(w.link){$('dl').textContent=w.link[0];$('dl').href=w.link[1]}
+ $('dp').innerHTML=w.img.map((s,k)=>`<img src="${A+s}" alt="${w.name}, render ${k+1}">`).join('');d.showModal();d.scrollTop=0;document.body.style.overflow='hidden'});
+$('shut').onclick=()=>d.close();d.onclose=()=>document.body.style.overflow='';
+if(matchMedia('(hover:none)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('lit',e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px'});document.querySelectorAll('.card').forEach(c=>io.observe(c))}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelector('video').pause()
+}</script></body></html>
