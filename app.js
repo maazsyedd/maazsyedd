@@ -145,6 +145,47 @@ if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
 
+// Footer email button: copies the address and slides a "Copied!" pill out
+// from under it.
+(function () {
+    const button = document.querySelector('.footer-button[data-copy]');
+    if (!button) return;
+    const note = button.parentElement.querySelector('.footer-copied');
+    const noteText = note.querySelector('.footer-copied-text');
+    let hideTimer = null;
+
+    // For browsers and embedded views that block the Clipboard API.
+    function copyFallback(text) {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.readOnly = true;
+        field.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+        document.body.appendChild(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch (e) {}
+        field.remove();
+        button.focus({ preventScroll: true });
+        return copied;
+    }
+
+    button.addEventListener('click', async () => {
+        const email = button.dataset.copy;
+        let copied = false;
+        try {
+            await navigator.clipboard.writeText(email);
+            copied = true;
+        } catch (e) {
+            copied = copyFallback(email);
+        }
+        noteText.textContent = copied ? 'Copied!' : 'Couldn’t copy';
+        note.classList.toggle('is-error', !copied);
+        note.classList.add('is-visible');
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => note.classList.remove('is-visible'), 2000);
+    });
+})();
+
 // Light/dark mode toggle.
 // The theme is stored in localStorage under the 'theme' key so every page
 // (and every open tab) stays in sync. A tiny inline script in each <head>

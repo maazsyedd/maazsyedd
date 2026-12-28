@@ -626,7 +626,8 @@ body > .hidden:has(> .artwork-caption) {
 }
 
 /* Sized entirely in em off a fluid font-size, so the pill scales with the
-   viewport like the text and images around it. */
+   viewport like the text and images around it. Accent
+   blue with white text in both themes, matching the project tags. */
 .build-log-toggle {
     position: relative;
     z-index: 4;
@@ -636,10 +637,10 @@ body > .hidden:has(> .artwork-caption) {
     width: fit-content;
     margin: -2.6em auto 0;
     padding: 0.35em 0.9em;
-    border: 1px solid var(--text-faint);
+    border: 1px solid transparent;
     border-radius: 999px;
-    background-color: var(--bg-page);
-    color: var(--text-primary);
+    background-color: var(--accent);
+    color: #ffffff;
     font: inherit;
     font-size: clamp(0.76rem, 1.6vw, 0.9rem);
     font-weight: 500;
@@ -664,8 +665,7 @@ body > .hidden:has(> .artwork-caption) {
 
 :where(.has-mouse) {
     .build-log-toggle:hover {
-        color: var(--text-primary);
-        background-color: var(--bg-surface);
+        background-color: color-mix(in srgb, var(--accent) 85%, #000000);
     }
 }
 

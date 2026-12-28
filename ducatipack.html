@@ -15,14 +15,13 @@
         <link rel="icon" href="favicon.svg" type="image/svg+xml">
         <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
         <link rel="apple-touch-icon" href="apple-touch-icon.png">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="preconnect" href="https://kit.fontawesome.com">
         <link rel="preconnect" href="https://ka-f.fontawesome.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap">
-        <link rel="stylesheet" href="shared.css?v=20261203n">
+        <link rel="preload" href="fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="shared.css?v=20261226a">
         <link rel="stylesheet" href="productinfo.css?v=20261203j">
-        <script src="app.js?v=20261203k" defer></script>
+        <script src="app.js?v=20261225b" defer></script>
         <script src="cart.js?v=20261001y" defer></script>
         <script src="https://kit.fontawesome.com/ceed7b02ce.js" crossorigin="anonymous" defer></script>
     </head>
@@ -81,17 +80,28 @@
     </main>
 
     <footer class="site-footer">
-        <div class="site-footer-inner">
-            <p class="footer-status">Every project here is getting its full story. More write-ups and new work coming soon.</p>
-            <div class="footer-contact">
-                <p class="footer-label">Work &amp; commissions</p>
-                <a class="footer-email" href="mailto:hello@maazsyed.dev">hello@maazsyed.dev</a>
+        <div class="footer-cta">
+            <div class="footer-pitch">
+                <p class="footer-headline">Open to internships and commissions.</p>
+                <p class="footer-subline">Feel free to reach out.</p>
             </div>
-            <div class="footer-bottom">
-                <a href="https://www.linkedin.com/in/maazsyedd/" class="footer-social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-                <span class="footer-sep" aria-hidden="true">·</span>
-                <p class="footer-credit">Designed and built by Maaz Syed · © <span id="year"></span></p>
+            <div class="footer-copy">
+                <button type="button" class="footer-button" data-copy="hello@maazsyed.dev" aria-label="Copy email address hello@maazsyed.dev">hello@maazsyed.dev
+                    <svg viewBox="0 0 14 14" aria-hidden="true"><rect x="4.5" y="4.5" width="8" height="8" rx="1.5"/><path d="M9.5 4.5V3A1.5 1.5 0 0 0 8 1.5H3A1.5 1.5 0 0 0 1.5 3v5A1.5 1.5 0 0 0 3 9.5h1.5"/></svg>
+                </button>
+                <div class="footer-copied">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.6 8.3l2.3 2.3 4.5-4.9"/></svg>
+                    <span class="footer-copied-text" role="status"></span>
+                </div>
             </div>
+        </div>
+        <div class="footer-brand">
+            <a href="index.html" class="footer-logo">maaz.</a>
+            <a href="https://www.linkedin.com/in/maazsyedd/" class="footer-social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+        </div>
+        <div class="footer-bottom">
+            <p>Designed and built by Maaz Syed · © <span id="year"></span></p>
+            <a href="#">Back to top</a>
         </div>
     </footer>
 

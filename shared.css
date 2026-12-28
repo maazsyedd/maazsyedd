@@ -1,7 +1,22 @@
-/* The Poppins font is loaded via a <link rel="stylesheet"> in each page's
-   <head> instead of @import here — @import chains block in serial (page
-   CSS -> this file -> the font CSS -> the font file itself), while a
-   sibling <link> lets the browser fetch all of them in parallel. */
+/* Poppins is served from this site (fonts/) rather than Google Fonts, so a
+   content blocker or failed third-party request can't swap in another font.
+   Each page's <head> preloads both files so they arrive with the CSS. */
+
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('fonts/poppins-500.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('fonts/poppins-600.woff2') format('woff2');
+}
 
 *, *::before, *::after {
     box-sizing: border-box;
@@ -26,6 +41,14 @@ img {
     user-select: none;
 }
 
+/* Glide to #anchors (nav links, "Back to top"). Must be on html: browsers
+   ignore it on body. Skipped for visitors who ask for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 :root {
     --content-max: 1000px;
     --content-gutter: clamp(2rem, 8vw, 5rem);
@@ -45,7 +68,7 @@ img {
     --text-secondary: #909090;
     --text-muted: #aaaaaa;
     --text-faint: #666666;
-    --text-heading-soft: #424242;
+    --text-heading-soft: #a0a0a0;
     --logo-color: #ededed;
     --social-color: #555555;
     --social-hover-color: #ffffff;
@@ -90,10 +113,11 @@ img {
     --border-color: #d2d2d7;
     --border-color-soft: #e5e5ea;
 
-    /* Same drop shadow as dark mode (same color/strength) — just black instead of white */
-    --shadow-color: rgba(0, 0, 0, 0.9);
-    --shadow-color-soft: rgba(0, 0, 0, 0.6);
-    --glow-color: rgba(0, 0, 0, 0.9);
+    /* Much lighter than dark mode's: full-strength black looks smudgy on a
+       light page. */
+    --shadow-color: rgba(0, 0, 0, 0.2);
+    --shadow-color-soft: rgba(0, 0, 0, 0.15);
+    --glow-color: rgba(0, 0, 0, 0.35);
     --button-hover-bg: #000000;
     --button-hover-text: #ffffff;
 
@@ -107,7 +131,6 @@ img {
 
 body {
     background-color: var(--bg-page);
-    scroll-behavior: smooth;
     font-family: 'Poppins', sans-serif;
     color: var(--text-primary);
     font-size: clamp(0.8rem, 1.6vw, 1rem);
@@ -343,112 +366,222 @@ header a:active {
 }
 
 /* ==========================================================================
-   Site footer (every page): status line, contact, then LinkedIn + credit.
-   body is a centred flex column, so margin-top: auto keeps the footer at
-   the bottom of short pages; the padding-top is the minimum gap above it.
+   Site footer (every page): call to action, then logo + LinkedIn, then the
+   copyright bar. body is a centred flex column, so margin-top: auto keeps
+   the footer at the bottom of short pages; the padding-top is the minimum gap
+   above it.
    ========================================================================== */
 
 .site-footer {
     width: min(calc(100% - 2 * var(--content-gutter)), var(--content-max));
     margin-top: auto;
     padding-top: clamp(3rem, 8vw, 5rem);
-    text-align: center;
-}
-
-.site-footer-inner {
-    border-top: 1px solid var(--border-color-soft);
-    padding: clamp(2.25rem, 6vw, 3.5rem) 0 clamp(2rem, 5vw, 3rem);
-    transition: border-color .35s ease;
+    font-size: 1.1rem;
 }
 
 .site-footer p {
     margin: 0;
 }
 
-.footer-status {
-    color: var(--text-faint);
-    font-size: clamp(0.72rem, 1.4vw, 0.82rem);
-    line-height: 1.5;
-}
-
-.footer-contact {
-    margin-top: clamp(1.75rem, 4.5vw, 2.5rem);
-}
-
-.footer-label {
-    color: var(--text-secondary);
-    font-size: clamp(0.68rem, 1.3vw, 0.75rem);
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-}
-
-/* Padding makes a comfortable tap target without looking any bigger. */
-.footer-email,
-.footer-email:link,
-.footer-email:visited {
-    display: inline-block;
-    margin-top: 0.2rem;
-    padding: 0.45rem 0.3rem;
-    color: var(--text-primary);
-    font-size: clamp(1.05rem, 2.6vw, 1.4rem);
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: var(--text-faint);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 5px;
-    overflow-wrap: anywhere;
-    transition: text-decoration-color .2s ease;
-}
-
-.footer-email:focus-visible,
-.footer-social:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-    border-radius: 4px;
-}
-
+.footer-cta,
+.footer-brand,
 .footer-bottom {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0.4rem 0.7rem;
-    margin-top: clamp(1.75rem, 4.5vw, 2.5rem);
-    color: var(--text-faint);
-    font-size: clamp(0.68rem, 1.3vw, 0.78rem);
+    justify-content: space-between;
+    border-top: 1px solid var(--border-color-soft);
+    transition: border-color .35s ease;
 }
 
-.footer-social {
+.footer-cta {
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(2.75rem, 7vw, 4.5rem) 0;
+}
+
+/* Lets the headline wrap beside the pill before the pill drops below it. */
+.footer-pitch {
+    flex: 1 1 20rem;
+}
+
+.footer-headline {
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+
+.site-footer .footer-subline {
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+}
+
+/* The "Copied!" pill. It rests hidden behind the button and slides down out
+   from under it, without moving anything else on the page. */
+.footer-copy {
+    position: relative;
+    isolation: isolate;
+}
+
+.footer-copied {
+    --copied-check: #1f9d45;
+    position: absolute;
+    z-index: -1;
+    top: calc(100% + 0.6rem);
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem 0.5rem 0.6rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, calc(-100% - 0.6rem)) scale(0.92);
+    transition: transform .35s cubic-bezier(.2, .9, .3, 1.15), opacity .2s ease, visibility 0s .35s;
+}
+
+.footer-copied.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+}
+
+.footer-copied svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: var(--copied-check);
+}
+
+.footer-copied path {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.footer-copied.is-error {
+    padding-left: 1rem;
+}
+
+.footer-copied.is-error svg {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-copied {
+        transform: translate(-50%, 0);
+    }
+}
+
+/* The button sits under the headline here, so leave room for the pill. */
+@media (max-width: 620px) {
+    .footer-cta {
+        padding-bottom: 4.5rem;
+    }
+}
+
+.footer-button {
     display: inline-flex;
-    padding: 0.35rem;
-    color: var(--social-color);
-    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.6rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.footer-button svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+}
+
+.footer-brand {
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.6rem;
+    padding: clamp(1.75rem, 4vw, 2.5rem) 0;
+}
+
+.footer-logo {
+    color: var(--logo-color);
+    font-size: 2rem;
+    font-weight: 600;
     line-height: 1;
-    transition: color .25s ease;
+    text-decoration: none;
+}
+
+/* Padding gives the icon a comfortable tap area. */
+.footer-social,
+.footer-social:link,
+.footer-social:visited {
+    display: inline-flex;
+    padding: 0.6rem;
+    color: var(--text-secondary);
+    font-size: 1.7rem;
+    line-height: 1;
+    transition: color .2s ease;
+}
+
+.footer-bottom {
+    gap: 0.4rem 2rem;
+    padding: 1.6rem 0 2rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.footer-bottom a {
+    color: inherit;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.site-footer a:focus-visible,
+.footer-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 :where(.has-mouse) {
-    .footer-email:hover {
-        text-decoration-color: currentColor;
+    .footer-button:hover {
+        background: var(--button-hover-bg);
+        border-color: var(--button-hover-bg);
+        color: var(--button-hover-text);
     }
 
     .footer-social:hover {
-        color: var(--social-hover-color);
+        color: var(--text-primary);
+    }
+
+    .footer-bottom a:hover {
+        color: var(--text-primary);
     }
 }
 
-/* Same layout at every width. The email's tap area is stretched by an
-   invisible box (~48px tall on phones) instead of extra padding, so it
-   doesn't change the footer's spacing. */
-.footer-email {
-    position: relative;
-}
-
-.footer-email::after {
-    content: "";
-    position: absolute;
-    inset: -0.75rem -0.25rem;
+/* Phones: a taller row so the link is an easy tap. */
+@media (max-width: 600px) {
+    .footer-bottom a {
+        padding: 0.6rem 0;
+    }
 }
 
 /* Light/dark mode toggle — Apple-inspired oval switch */
